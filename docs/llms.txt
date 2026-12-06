@@ -1,0 +1,18 @@
+# Flocci Library
+
+> Give your team knowledge it can build on. A fast, structured team wiki and knowledge base built as an alternative to Notion and Confluence.
+
+- Primary App: https://library.flocci.in
+- Documentation Site: https://heyafsar.github.io/flocci-library/
+- Ecosystem Hub: https://flocci.in
+- Plans & Free Credits: https://account.flocci.in/plans (1,000 founder gift credits + 500 free monthly credits)
+- Competitor Mirrors: Notion, Confluence
+
+## Key Capabilities
+- 16-Block Rich Editor with slash commands, headings, callouts, code blocks, tables, checklists, and optimistic version-guarded auto-save.
+- Spaces and unlimited nested page trees with safe cross-space subtree moves and atomic permission cascades.
+- Live `@` page references with auto-synced backlinks and live title hydration across the wiki.
+- Instant full-text search across accessible pages, inline comments, and Markdown import/export.
+- Page-level and space-level access control with database-enforced tenant isolation and read-only sharing.
+- Direct Doc-to-Delivery bridge turning Library specs into structured epics, tasks, and acceptance criteria in Flocci Projects.
+- Flocci Graph activity emission, Flocci Graph Search (https://search.flocci.in), and Flocci Intelligence drafting.

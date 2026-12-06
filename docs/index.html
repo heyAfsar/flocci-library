@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flocci Library | Give Your Team Knowledge It Can Build On</title>
+  <meta name="description" content="Flocci Library is the Notion and Confluence alternative with a 16-block editor, nested page trees, live @ backlinks, version-guarded auto-save, and direct doc-to-delivery planning." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://heyafsar.github.io/flocci-library/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Flocci Library | Give Your Team Knowledge It Can Build On" />
+  <meta property="og:description" content="A fast, structured team wiki and knowledge base with a 16-block editor, nested page trees, live backlinks, and page-level access control." />
+  <meta property="og:url" content="https://heyafsar.github.io/flocci-library/" />
+  <meta property="og:image" content="https://heyafsar.github.io/flocci-library/cover.png" />
+  <meta property="og:site_name" content="Flocci Technologies" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flocci Library | Give Your Team Knowledge It Can Build On" />
+  <meta name="twitter:description" content="Ditch Confluence bloat and Notion chaos. Organize Spaces, nested page trees, and live backlinks at library.flocci.in." />
+  <meta name="twitter:image" content="https://heyafsar.github.io/flocci-library/cover.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Flocci Technologies",
+        "url": "https://flocci.in",
+        "sameAs": [
+          "https://github.com/heyAfsar/flocci-library",
+          "https://library.flocci.in"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Flocci Library",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://library.flocci.in",
+        "image": "https://heyafsar.github.io/flocci-library/cover.png",
+        "description": "A structured team wiki and knowledge base with a 16-block editor, nested page trees, live backlinks, version-guarded auto-save, and direct doc-to-delivery integration.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "url": "https://account.flocci.in/plans"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Flocci Technologies",
+          "url": "https://flocci.in"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Flocci Library an alternative to?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Flocci Library is built as a fast, governed alternative to Notion and Confluence, combining a 16-block rich editor with nested page trees, live backlinks, and database-enforced permissions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do live page references and backlinks work in Flocci Library?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Typing @ in the editor opens an access-checked page picker and inserts a live reference chip. Library automatically reconciles backlinks on the target page and keeps chip titles updated when pages are renamed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Flocci Library free to start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every Flocci Account starts free with a 1,000-credit founder gift and 500 free monthly credits for Flocci Intelligence at account.flocci.in/plans."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-muted: #f3f1ec;
+      --text: #18181b;
+      --text-muted: #52525b;
+      --border: #e4e2dc;
+      --accent: #059669;
+      --accent-soft: #ecfdf5;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 36px 20px 72px; }
+    .hero { text-align: center; padding: 20px 0 36px; }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { max-width: 720px; margin: 0 auto 24px; color: var(--text-muted); font-size: 1.12rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+    .media-frame {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(24, 24, 27, 0.05);
+      margin-bottom: 24px;
+    }
+    .media-frame img { width: 100%; display: block; height: auto; }
+    section { margin-top: 52px; }
+    h2 { font-size: 1.65rem; margin: 0 0 16px; letter-spacing: -0.015em; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card p { margin: 0; color: var(--text-muted); font-size: 0.96rem; }
+    .storyboard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .step { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; padding-bottom: 0; }
+    .step strong { display: block; margin-bottom: 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.95rem;
+    }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="https://library.flocci.in">Flocci Library</a>
+      <div class="nav-links">
+        <a href="#storyboard">A Day Inside</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#ecosystem">Ecosystem</a>
+        <a href="#compare">Compare</a>
+        <a href="https://account.flocci.in/plans">Plans</a>
+        <a class="btn" href="https://library.flocci.in">Open Library</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="pill">Alternative to Notion &amp; Confluence</span>
+      <h1>Give your team knowledge it can build on.</h1>
+      <p class="lead">
+        Flocci Library is a fast, structured team wiki with a 16-block editor, nested page trees, live `@` backlinks, version-guarded auto-save, and direct doc-to-delivery execution.
+      </p>
+      <div class="cta-row">
+        <a class="btn" href="https://library.flocci.in">Launch Library</a>
+        <a class="btn btn-outline" href="https://account.flocci.in/plans">Free Tier &amp; Plans</a>
+        <a class="btn btn-outline" href="https://github.com/heyAfsar/flocci-library">View on GitHub</a>
+      </div>
+      <div class="media-frame">
+        <img src="cover.png" alt="Flocci Library Cover" />
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <h2>A Day Inside Flocci Library</h2>
+      <div class="storyboard">
+        <div class="step">
+          <strong>9:30 AM - Draft Specs in the 16-Block Editor</strong>
+          Write engineering RFCs and product specs with slash commands, code blocks, callouts, and tables, protected by optimistic version-guarded auto-save.
+        </div>
+        <div class="step">
+          <strong>10:15 AM - Link Knowledge With Live `@` References</strong>
+          Mention any accessible page inline to drop a live chip. Backlinks update automatically, and renamed pages stay in sync everywhere they are cited.
+        </div>
+        <div class="step">
+          <strong>11:00 AM - Promote Working Notes Into Governed Docs</strong>
+          Promote rough notes from Flocci Notes straight into structured Library Spaces without manual copy-pasting.
+        </div>
+        <div class="step">
+          <strong>1:30 PM - Move Entire Subtrees Safely Across Spaces</strong>
+          Relocate nested page trees across Spaces with automatic permission cascades so subtrees never straddle access boundaries.
+        </div>
+        <div class="step">
+          <strong>2:30 PM - Turn Specs Into Delivery Plans</strong>
+          Trigger Plan delivery from a Library spec to generate structured epics, tasks, and acceptance criteria in Flocci Projects with block-level traceability.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Product Showcase</h2>
+      <div class="media-frame">
+        <img src="hero.png" alt="Flocci Library wiki and block editor showcase" />
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <h2>Core Capabilities</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>16-Block Rich Editor</h3>
+          <p>Slash commands, headings, callouts, code blocks, tables, and checklists paired with `If-Match` version-guarded auto-save.</p>
+        </div>
+        <div class="card">
+          <h3>Live `@` Page References</h3>
+          <p>Inline page mentions render as live hydrated chips, auto-reconcile incoming backlinks, and update titles everywhere on rename.</p>
+        </div>
+        <div class="card">
+          <h3>Spaces &amp; Subtree Moves</h3>
+          <p>Organize hierarchical page trees inside Spaces and move subtrees across Spaces with cycle guards and atomic permission cascades.</p>
+        </div>
+        <div class="card">
+          <h3>Doc-to-Delivery Bridge</h3>
+          <p>Convert Library specs into epics, tasks, and acceptance criteria in Flocci Projects with traceable block-level references.</p>
+        </div>
+        <div class="card">
+          <h3>Instant Full-Text Search</h3>
+          <p>Search titles and content across all accessible pages in milliseconds, with inline comments and Markdown import/export.</p>
+        </div>
+        <div class="card">
+          <h3>Page-Level Access Control</h3>
+          <p>Space and page permissions enforced at the database layer, plus clean read-only subtree sharing for external stakeholders.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecosystem">
+      <h2>The Flocci Ecosystem</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Sibling Work Apps</h3>
+          <p>Tightly connected to <a href="https://projects.flocci.in">Flocci Projects</a>, <a href="https://workspaces.flocci.in">Flocci Workspaces</a>, <a href="https://notes.flocci.in">Flocci Notes</a>, <a href="https://calendar.flocci.in">Flocci Calendar</a>, <a href="https://timesheets.flocci.in">Flocci Timesheets</a>, and <a href="https://infinity.flocci.in">Flocci Infinity</a>.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Graph &amp; Graph Search</h3>
+          <p>Library emits structured activity into Flocci Graph so <a href="https://search.flocci.in">Flocci Graph Search</a> can query across Personal, Org, or All spaces with Native, Panel, and App views.</p>
+        </div>
+        <div class="card">
+          <h3>Flocci Intelligence &amp; Credits</h3>
+          <p>Draft, enhance, and break specs into delivery plans with Flocci Intelligence. Start free with 1,000 founder gift credits and 500 monthly credits at <a href="https://account.flocci.in/plans">account.flocci.in/plans</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>Flocci Library vs Notion and Confluence</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Flocci Library</th>
+            <th>Notion</th>
+            <th>Confluence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Editor Speed &amp; Structure</td>
+            <td>Fast 16-block editor</td>
+            <td>Heavy at large scale</td>
+            <td>Sluggish legacy editor</td>
+          </tr>
+          <tr>
+            <td>Concurrent Edit Safety</td>
+            <td>Version-guarded auto-save</td>
+            <td>Last-write-wins</td>
+            <td>Manual locks / conflicts</td>
+          </tr>
+          <tr>
+            <td>Live `@` Backlinks</td>
+            <td>Auto-synced + live titles</td>
+            <td>Manual / slow</td>
+            <td>Static page links</td>
+          </tr>
+          <tr>
+            <td>Cross-Space Subtree Moves</td>
+            <td>Atomic permission cascade</td>
+            <td>Manual page moves</td>
+            <td>Complex admin tools</td>
+          </tr>
+          <tr>
+            <td>Doc-to-Delivery Traceability</td>
+            <td>Direct Projects epic/task bridge</td>
+            <td>Disconnected syncs</td>
+            <td>Heavy Jira macros</td>
+          </tr>
+          <tr>
+            <td>Free AI Credits</td>
+            <td>1,000 gift + 500/month included</td>
+            <td>Paid add-on</td>
+            <td>Paid Intelligence tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    Powered by <a href="https://flocci.in">Flocci</a> &middot; &copy; 2026 Flocci Technologies &middot; <a href="https://library.flocci.in">library.flocci.in</a>
+  </footer>
+</body>
+</html>
